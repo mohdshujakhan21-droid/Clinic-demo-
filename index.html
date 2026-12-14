@@ -287,4 +287,18 @@
                 appendMessage(botReply, false);
                 chatHistory.push({ role: "assistant", content: botReply });
             }
-        } catch (error) {
+                } catch (error) {
+            const typingEl = document.getElementById("typingIndicator");
+            if (typingEl) typingEl.remove();
+            appendMessage("Network error! Please check your internet connection.", false);
+        }
+
+        inputField.disabled = false;
+        sendBtn.disabled = false;
+        inputField.focus();
+    }
+</script>
+
+</body>
+</html>
+
