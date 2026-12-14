@@ -68,8 +68,9 @@
     const k2 = "hdZvmw7FEV8yOj15RPpedUkig";
 
     const API_KEY = (k1 + k2).trim();
-    const h = "generativelanguage" + ".googleapis.com";
-const p = "/v1beta/models/gemini-2.5-flash:generateContent?key=";
+    
+const h = "aiplatform" + ".googleapis.com";
+const p = "/v1/publishers/google/models/gemini-2.5-flash:generateContent?key=";
 const API_URL = "https://" + h + p + API_KEY;
 
 
@@ -116,7 +117,7 @@ const API_URL = "https://" + h + p + API_KEY;
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
-                    system_instruction: { parts: [{ text: SYSTEM_PROMPT }] },
+                    systeminstruction: { parts: [{ text: SYSTEM_PROMPT }] },
                     contents: [{ role: "user", parts: [{ text: text }] }]
                 })
             });
