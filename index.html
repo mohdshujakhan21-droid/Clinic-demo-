@@ -149,6 +149,8 @@
         try {
             const url = "https://googleapis.com" + MODEL_NAME + ":generateContent?key=" + API_KEY;
             
+
+            
             const response = await fetch(url, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
