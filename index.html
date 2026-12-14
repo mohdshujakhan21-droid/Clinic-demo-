@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>City Care Multispeciality Clinic - AI Receptionist</title>
+    <title>City Care Medical Clinic - AI Receptionist</title>
     <style>
         * {
             box-sizing: border-box;
@@ -163,32 +163,32 @@
 
 <div class="chat-container">
     <div class="header">
-        <h2>🏥 City Care Multispeciality Clinic</h2>
+        <h2>🏥 City Care Medical Clinic</h2>
         <p>24/7 AI Receptionist & Patient Support</p>
         <div class="action-buttons">
-            <a href="tel:+919876543210" class="btn-call">🚨 Emergency Call</a>
+            <a href="tel:+15550192834" class="btn-call">🚨 Urgent Call</a>
             <a href="https://wa.me" target="_blank" class="btn-wa">💬 Book on WhatsApp</a>
         </div>
         <div class="clinic-info-bar">
-            🕒 Mon-Sat: 9 AM – 8 PM | Sun: 10 AM – 2 PM | Fees: ₹500
+            🕒 Mon-Sat: 9 AM – 8 PM | Sun: 10 AM – 2 PM | Consultation: $50
         </div>
     </div>
 
     <div class="chat-box" id="chatBox">
         <div class="message bot-message">
-            Namaste! 🙏 <b>City Care Multispeciality Clinic</b> mein aapka swagat hai. Doctors, timings, fees ya appointment ke baare mein kuch bhi poochein!
+            Hello! 👋 Welcome to <b>City Care Medical Clinic</b>. How can I help you today? Feel free to ask about our doctors, clinic hours, consultation fees, or book an appointment!
         </div>
     </div>
 
     <div class="quick-replies">
-        <div class="chip" onclick="sendQuick('Clinic ki timings kya hain?')">🕒 Timings</div>
-        <div class="chip" onclick="sendQuick('Kaun-kaun se doctors available hain?')">👨‍⚕️ Doctors</div>
-        <div class="chip" onclick="sendQuick('Consultation fees kitni hai?')">💰 Fees</div>
-        <div class="chip" onclick="sendQuick('Clinic ka address aur location kya hai?')">📍 Location</div>
+        <div class="chip" onclick="sendQuick('What are your clinic hours?')">🕒 Clinic Hours</div>
+        <div class="chip" onclick="sendQuick('Which doctors are available?')">👨‍⚕️ Doctors</div>
+        <div class="chip" onclick="sendQuick('What is the consultation fee?')">💰 Consultation Fee</div>
+        <div class="chip" onclick="sendQuick('Where is the clinic located?')">📍 Location</div>
     </div>
 
     <div class="input-area">
-        <input type="text" id="userInput" placeholder="Apna sawal yahan likhein..." onkeypress="handleKeyPress(event)">
+        <input type="text" id="userInput" placeholder="Type your question here..." onkeypress="handleKeyPress(event)">
         <button id="sendBtn" onclick="sendMessage()">Send</button>
     </div>
 </div>
@@ -200,19 +200,19 @@
     const API_URL = ["https:/", "api." + "groq" + ".com", "openai", "v1", "chat", "completions"].join("/");
 
     const CLINIC_PROMPT = `
-    Aap 'City Care Multispeciality Clinic' ke polite aur helpful AI Receptionist hain. 
-    Hamesha Hinglish (Hindi + English mix) mein chhote, saaf aur friendly jawab dein.
+    You are a polite, professional, and helpful AI Receptionist for 'City Care Medical Clinic'. 
+    Always reply in clear, warm, and professional English. Keep your answers concise and easy to read.
     
-    Clinic ki Details:
-    - Timings: Monday se Saturday subah 9:00 AM se raat 8:00 PM tak. Sunday ko subah 10:00 AM se dopahar 2:00 PM tak.
-    - Consultation Fees: ₹500 (General & Specialist). Follow-up 7 din tak free hai.
+    Clinic Details:
+    - Clinic Hours: Monday to Saturday, 9:00 AM – 8:00 PM. Sunday, 10:00 AM – 2:00 PM.
+    - Consultation Fee: $50 (General & Specialist). One follow-up visit within 7 days is complimentary. We also accept major insurance plans.
     - Doctors: 
-      1. Dr. Rajesh Sharma (MD, General Physician - Bukhar, BP, Sugar, Infection)
-      2. Dr. Priya Verma (MS, Gynecologist - Women's Health)
-      3. Dr. Amit Gupta (Pediatrician - Bachon ke doctor)
-    - Location: Main Market Road, Near City Hospital.
-    - Appointment: Patient ko upar diye gaye 'Book on WhatsApp' button par click karne ke liye kahein ya unka Naam aur Mobile Number poochein.
-    - Note: Koi bhi dawai (medicine) prescribe na karein, sirf doctor se milne ki salah dein.
+      1. Dr. Michael Carter, MD (Family Medicine & Primary Care - Fever, Blood Pressure, Diabetes, General Checkups)
+      2. Dr. Sarah Jenkins, MD (OB/GYN - Women's Health & Prenatal Care)
+      3. Dr. David Chen, MD (Pediatrics - Child & Adolescent Care)
+    - Location: 1200 Main Street, Suite 200 (Near Downtown Medical Center). Free parking is available.
+    - Appointments: Encourage the patient to click the 'Book on WhatsApp' button above, or ask for their Full Name, Preferred Date/Time, and Phone Number to schedule an appointment.
+    - Safety Rule: Never prescribe medications or give a medical diagnosis; always advise consulting with our doctors.
     `;
 
     let chatHistory = [
@@ -288,16 +288,3 @@
                 chatHistory.push({ role: "assistant", content: botReply });
             }
         } catch (error) {
-            const typingEl = document.getElementById("typingIndicator");
-            if (typingEl) typingEl.remove();
-            appendMessage("Network error! Kripya apna internet check karein.", false);
-        }
-
-        inputField.disabled = false;
-        sendBtn.disabled = false;
-        inputField.focus();
-    }
-</script>
-
-</body>
-</html>
