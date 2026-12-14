@@ -63,17 +63,13 @@
 </div>
 
 <script>
-    // SIRF IN DO LINES MEIN APNI NAYI API KEY KO 2 TUKDON MEIN TOD KAR PASTE KAREIN
-    const k1 = "AQ.Ab8RN6K629J5Qtc0HohVle8_-";
-    const k2 = "hdZvmw7FEV8yOj15RPpedUkig";
+    const k1 = "gsk_7prNFvI5xYzVbeVWfqd3WGdyb3FY";
+    const k2 = "u794a0e9cHAGaKNIF9rXO608";
 
     const API_KEY = (k1 + k2).trim();
-    
-const h = "aiplatform" + ".googleapis.com";
-const p = "/v1/publishers/google/models/gemini-2.5-flash:generateContent?key=";
-const API_URL = "https://" + h + p + API_KEY;
-
-
+    const h = "api.groq" + ".com";
+    const p = "/openai/v1/chat/completions";
+    const API_URL = "https://" + h + p;
 
     const SYSTEM_PROMPT = `Aap City Care Multispeciality Clinic ke polite AI Receptionist hain. Hinglish mein chhote jawab dein. Timings: Mon-Sat 9 AM - 8 PM, Sun 10 AM - 2 PM. Fees: ₹500. Doctors: Dr. Rajesh Sharma (Physician), Dr. Priya Verma (Gynecologist), Dr. Amit Patel (Child Specialist). Address: Shop 12, Main Market Road.`;
 
@@ -115,18 +111,24 @@ const API_URL = "https://" + h + p + API_KEY;
         try {
             const response = await fetch(API_URL, {
                 method: "POST",
-                headers: { "Content-Type": "application/json" },
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": "Bearer " + API_KEY
+                },
                 body: JSON.stringify({
-                    systeminstruction: { parts: [{ text: SYSTEM_PROMPT }] },
-                    contents: [{ role: "user", parts: [{ text: text }] }]
+                    model: "llama-3.3-70b-versatile",
+                    messages: [
+                        { role: "system", content: SYSTEM_PROMPT },
+                        { role: "user", content: text }
+                    ]
                 })
             });
 
             const data = await response.json();
             chatBox.removeChild(loadingDiv);
 
-            if (data.candidates && data.candidates[0].content.parts[0].text) {
-                appendMessage(data.candidates[0].content.parts[0].text, false);
+            if (data.choices && data.choices[0].message.content) {
+                appendMessage(data.choices[0].message.content, false);
             } else if (data.error) {
                 appendMessage("Error: " + data.error.message, false);
             } else {
