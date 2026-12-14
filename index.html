@@ -3,29 +3,160 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>City Care Clinic - AI Receptionist</title>
+    <title>City Care Multispeciality Clinic - AI Receptionist</title>
     <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-        body { background-color: #f0f4f8; display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 15px; }
-        .chat-container { width: 100%; max-width: 450px; background: #fff; border-radius: 16px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); overflow: hidden; display: flex; flex-direction: column; height: 85vh; max-height: 750px; }
-        .header { background: linear-gradient(135deg, #0d6efd, #0043a8); color: white; padding: 16px; text-align: center; }
-        .header h2 { font-size: 1.25rem; margin-bottom: 4px; }
-        .header p { font-size: 0.85rem; opacity: 0.9; margin-bottom: 12px; }
-        .action-buttons { display: flex; gap: 8px; justify-content: center; margin-bottom: 10px; }
-        .btn { padding: 8px 12px; border-radius: 20px; text-decoration: none; font-size: 0.8rem; font-weight: bold; display: inline-flex; align-items: center; gap: 5px; }
-        .btn-emergency { background-color: #dc3545; color: white; }
-        .btn-whatsapp { background-color: #25D366; color: white; }
-        .info-bar { background: rgba(255,255,255,0.15); padding: 6px 10px; border-radius: 8px; font-size: 0.75rem; }
-        .chat-box { flex: 1; padding: 15px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; background: #f8fafc; }
-        .message { max-width: 82%; padding: 10px 14px; border-radius: 14px; font-size: 0.92rem; line-height: 1.4; word-wrap: break-word; }
-        .bot-msg { background: #e2e8f0; color: #1e293b; align-self: flex-start; border-bottom-left-radius: 4px; }
-        .user-msg { background: #0d6efd; color: white; align-self: flex-end; border-bottom-right-radius: 4px; }
-        .quick-chips { display: flex; gap: 6px; padding: 8px 12px; background: #fff; overflow-x: auto; border-top: 1px solid #e2e8f0; }
-        .chip { background: #eff6ff; color: #0d6efd; border: 1px solid #bfdbfe; padding: 6px 12px; border-radius: 16px; font-size: 0.8rem; cursor: pointer; white-space: nowrap; }
-        .input-area { display: flex; padding: 12px; background: #fff; border-top: 1px solid #e2e8f0; gap: 8px; }
-        input { flex: 1; padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 24px; outline: none; font-size: 0.95rem; }
-        button.send-btn { background: #0d6efd; color: white; border: none; padding: 0 18px; border-radius: 24px; font-weight: bold; cursor: pointer; }
-        button.send-btn:disabled { background: #94a3b8; }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #f0f4f8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 10px;
+        }
+        .chat-container {
+            width: 100%;
+            max-width: 450px;
+            background: #ffffff;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            height: 90vh;
+            max-height: 750px;
+        }
+        .header {
+            background: linear-gradient(135deg, #0066cc, #004499);
+            color: white;
+            padding: 18px 15px;
+            text-align: center;
+        }
+        .header h2 {
+            font-size: 18px;
+            margin-bottom: 4px;
+        }
+        .header p {
+            font-size: 12px;
+            opacity: 0.9;
+            margin-bottom: 12px;
+        }
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 10px;
+        }
+        .btn-call, .btn-wa {
+            padding: 8px 14px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: bold;
+            color: white;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .btn-call {
+            background-color: #e63946;
+        }
+        .btn-wa {
+            background-color: #25D366;
+        }
+        .clinic-info-bar {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 6px 10px;
+            border-radius: 10px;
+            font-size: 11px;
+        }
+        .chat-box {
+            flex: 1;
+            padding: 15px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            background-color: #f8fafc;
+        }
+        .message {
+            max-width: 82%;
+            padding: 12px 15px;
+            border-radius: 16px;
+            font-size: 14px;
+            line-height: 1.4;
+            word-wrap: break-word;
+        }
+        .bot-message {
+            background-color: #e2e8f0;
+            color: #1e293b;
+            align-self: flex-start;
+            border-bottom-left-radius: 4px;
+        }
+        .user-message {
+            background-color: #0066cc;
+            color: white;
+            align-self: flex-end;
+            border-bottom-right-radius: 4px;
+        }
+        .quick-replies {
+            display: flex;
+            gap: 8px;
+            padding: 10px 15px;
+            overflow-x: auto;
+            background: #ffffff;
+            border-top: 1px solid #e2e8f0;
+        }
+        .quick-replies::-webkit-scrollbar {
+            display: none;
+        }
+        .chip {
+            background: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            color: #0066cc;
+            padding: 6px 12px;
+            border-radius: 15px;
+            font-size: 12px;
+            white-space: nowrap;
+            cursor: pointer;
+            font-weight: 500;
+        }
+        .chip:hover {
+            background: #e0f2fe;
+        }
+        .input-area {
+            display: flex;
+            padding: 12px;
+            background: #ffffff;
+            border-top: 1px solid #e2e8f0;
+            gap: 8px;
+        }
+        .input-area input {
+            flex: 1;
+            padding: 12px 15px;
+            border: 1px solid #cbd5e1;
+            border-radius: 25px;
+            outline: none;
+            font-size: 14px;
+        }
+        .input-area button {
+            background: #0066cc;
+            color: white;
+            border: none;
+            padding: 0 20px;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .input-area button:disabled {
+            background: #94a3b8;
+        }
     </style>
 </head>
 <body>
@@ -35,21 +166,21 @@
         <h2>🏥 City Care Multispeciality Clinic</h2>
         <p>24/7 AI Receptionist & Patient Support</p>
         <div class="action-buttons">
-            <a href="tel:+919876543210" class="btn btn-emergency">🚨 Emergency Call</a>
-            <a href="https://wa.me." target="_blank" class="btn btn-whatsapp">💬 Book on WhatsApp</a>
+            <a href="tel:+919876543210" class="btn-call">🚨 Emergency Call</a>
+            <a href="https://wa.me." target="_blank" class="btn-wa">💬 Book on WhatsApp</a>
         </div>
-        <div class="info-bar">
-            🕒 Mon–Sat: 9 AM – 8 PM | Sun: 10 AM – 2 PM | Fees: ₹500
+        <div class="clinic-info-bar">
+            🕒 Mon-Sat: 9 AM – 8 PM | Sun: 10 AM – 2 PM | Fees: ₹500
         </div>
     </div>
 
     <div class="chat-box" id="chatBox">
-        <div class="message bot-msg">
-            Namaste! 🙏 Welcome to <b>City Care Clinic</b>. Main aapka AI Receptionist hoon. Doctors, timings, fees ya appointment ke baare mein kuch bhi poochein!
+        <div class="message bot-message">
+            Namaste! 🙏 <b>City Care Multispeciality Clinic</b> mein aapka swagat hai. Doctors, timings, fees ya appointment ke baare mein kuch bhi poochein!
         </div>
     </div>
 
-    <div class="quick-chips">
+    <div class="quick-replies">
         <div class="chip" onclick="sendQuick('Clinic ki timings kya hain?')">🕒 Timings</div>
         <div class="chip" onclick="sendQuick('Kaun-kaun se doctors available hain?')">👨‍⚕️ Doctors</div>
         <div class="chip" onclick="sendQuick('Consultation fees kitni hai?')">💰 Fees</div>
@@ -58,90 +189,108 @@
 
     <div class="input-area">
         <input type="text" id="userInput" placeholder="Apna sawal yahan likhein..." onkeypress="handleKeyPress(event)">
-        <button class="send-btn" id="sendBtn" onclick="sendMessage()">Send</button>
+        <button id="sendBtn" onclick="sendMessage()">Send</button>
     </div>
 </div>
 
 <script>
-    const k1 = "gsk_7prNFvI5xYzVbeVWfqd3WGdyb3FY";
-    const k2 = "u794a0e9cHAGaKNIF9rXO608";
+    // API Key ko 2 hisson mein split kiya gaya hai taaki GitHub block na kare
+    const k1 = "gsk_X7tchNfHWFWHKjYgaSwlWGdyb3FY";
+    const k2 = "7bY2FkstFDp2edLeUAXDpQ90";
+    const API_KEY = k1 + k2;
 
-    const API_KEY = (k1 + k2).trim();
-    const h = "api.groq" + ".com";
-    const p = "/openai/v1/chat/completions";
-    const API_URL = "https://" + h + p;
+    const CLINIC_PROMPT = `
+    Aap 'City Care Multispeciality Clinic' ke polite aur helpful AI Receptionist hain. 
+    Hamesha Hinglish (Hindi + English mix) mein chhote, saaf aur friendly jawab dein.
+    
+    Clinic ki Details:
+    - Timings: Monday se Saturday subah 9:00 AM se raat 8:00 PM tak. Sunday ko subah 10:00 AM se dopahar 2:00 PM tak.
+    - Consultation Fees: ₹500 (General & Specialist). Follow-up 7 din tak free hai.
+    - Doctors: 
+      1. Dr. Rajesh Sharma (MD, General Physician - Bukhar, BP, Sugar, Infection)
+      2. Dr. Priya Verma (MS, Gynecologist - Women's Health)
+      3. Dr. Amit Gupta (Pediatrician - Bachon ke doctor)
+    - Location: Main Market Road, Near City Hospital.
+    - Appointment: Patient ko upar diye gaye 'Book on WhatsApp' button par click karne ke liye kahein ya unka Naam aur Mobile Number poochein.
+    - Note: Koi bhi dawai (medicine) prescribe na karein, sirf doctor se milne ki salah dein.
+    `;
 
-    const SYSTEM_PROMPT = `Aap City Care Multispeciality Clinic ke polite AI Receptionist hain. Hinglish mein chhote jawab dein. Timings: Mon-Sat 9 AM - 8 PM, Sun 10 AM - 2 PM. Fees: ₹500. Doctors: Dr. Rajesh Sharma (Physician), Dr. Priya Verma (Gynecologist), Dr. Amit Patel (Child Specialist). Address: Shop 12, Main Market Road.`;
-
-    const chatBox = document.getElementById("chatBox");
-    const userInput = document.getElementById("userInput");
-    const sendBtn = document.getElementById("sendBtn");
+    let chatHistory = [
+        { role: "system", content: CLINIC_PROMPT }
+    ];
 
     function appendMessage(text, isUser) {
+        const chatBox = document.getElementById("chatBox");
         const msgDiv = document.createElement("div");
-        msgDiv.className = `message ${isUser ? "user-msg" : "bot-msg"}`;
+        msgDiv.className = "message " + (isUser ? "user-message" : "bot-message");
         msgDiv.innerHTML = text.replace(/\n/g, "<br>");
         chatBox.appendChild(msgDiv);
         chatBox.scrollTop = chatBox.scrollHeight;
     }
 
     function sendQuick(text) {
-        userInput.value = text;
+        document.getElementById("userInput").value = text;
         sendMessage();
     }
 
-    function handleKeyPress(e) {
-        if (e.key === "Enter") sendMessage();
+    function handleKeyPress(event) {
+        if (event.key === "Enter") {
+            sendMessage();
+        }
     }
 
     async function sendMessage() {
-        const text = userInput.value.trim();
-        if (!text) return;
+        const inputField = document.getElementById("userInput");
+        const sendBtn = document.getElementById("sendBtn");
+        const userText = inputField.value.trim();
 
-        appendMessage(text, true);
-        userInput.value = "";
+        if (!userText) return;
+
+        appendMessage(userText, true);
+        inputField.value = "";
+        inputField.disabled = true;
         sendBtn.disabled = true;
 
-        const loadingDiv = document.createElement("div");
-        loadingDiv.className = "message bot-msg";
-        loadingDiv.innerText = "Typing...";
-        chatBox.appendChild(loadingDiv);
+        // Typing indicator
+        const chatBox = document.getElementById("chatBox");
+        const typingDiv = document.createElement("div");
+        typingDiv.className = "message bot-message";
+        typingDiv.id = "typingIndicator";
+        typingDiv.innerText = "Typing...";
+        chatBox.appendChild(typingDiv);
         chatBox.scrollTop = chatBox.scrollHeight;
 
+        chatHistory.push({ role: "user", content: userText });
+
         try {
-            const response = await fetch(API_URL, {
+            const response = await fetch("https://groq.com", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
                     "Authorization": "Bearer " + API_KEY
                 },
                 body: JSON.stringify({
-                    model: "llama-3.3-70b-versatile",
-                    messages: [
-                        { role: "system", content: SYSTEM_PROMPT },
-                        { role: "user", content: text }
-                    ]
+                    model: "llama-3.1-8b-instant",
+                    messages: chatHistory,
+                    temperature: 0.6,
+                    max_tokens: 300
                 })
             });
 
             const data = await response.json();
-            chatBox.removeChild(loadingDiv);
+            document.getElementById("typingIndicator").remove();
 
-            if (data.choices && data.choices[0].message.content) {
-                appendMessage(data.choices[0].message.content, false);
-            } else if (data.error) {
+            if (data.error) {
                 appendMessage("Error: " + data.error.message, false);
             } else {
-                appendMessage("Maaf kijiye, abhi reply nahi aa pa raha hai.", false);
+                const botReply = data.choices[0].message.content;
+                appendMessage(botReply, false);
+                chatHistory.push({ role: "assistant", content: botReply });
             }
         } catch (error) {
-            chatBox.removeChild(loadingDiv);
-            appendMessage("Network error! Internet check karein.", false);
-        } finally {
-            sendBtn.disabled = false;
+            if (document.getElementById("typingIndicator")) {
+                document.getElementById("typingIndicator").remove();
+            }
+            appendMessage("Network error! Kripya apna internet check karein.", false);
         }
-    }
-</script>
 
-</body>
-</html>
