@@ -95,7 +95,7 @@
     // YAHAN APNI API KEY AUR CLINIC DETAILS DALEIN
     // ==========================================
     const API_KEY = "AQ.Ab8RN6IUo3qminu5YiWzAgULiB7EyKLpUgQqAFOqbNG306UQnQ"; 
-    const MODEL_NAME = "gemini-2.5-flash-lite";
+    const MODEL_NAME = "gemini-3.5-flash-lite";
 
     // Clinic ki A-to-Z knowledge jo AI ko di gayi hai
     const CLINIC_SYSTEM_PROMPT = `
@@ -147,13 +147,14 @@
         chatBox.scrollTop = chatBox.scrollHeight;
 
         try {
-            const url = "https://generativelanguage.googleapis.com/v1beta/models/+ MODEL_NAME + ":generateContent?key=" + API_KEY;
+            const url = "https://generativelanguage.googleapis.com/v1beta/models/+ MODEL_NAME + ":generateContent;
             
 
             
             const response = await fetch(url, {
                 method: "POST",
-                headers: { "Content-Type": "application/json" },
+                headers:  { "Content-Type": "application/json", "x-goog-api-key": API_KEY },
+                         
                 body: JSON.stringify({
                     system_instruction: {
                         parts: [{ text: CLINIC_SYSTEM_PROMPT }]
