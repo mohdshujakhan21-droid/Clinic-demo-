@@ -68,7 +68,11 @@
     const k2 = "NPPLBY2sP4sBlNXURCsZc6HioQ";
 
     const API_KEY = (k1 + k2).trim();
-    const API_URL = "https://googleapis.com" + API_KEY;
+    const h = "generativelanguage" + ".googleapis.com";
+const p = "/v1beta/models/gemini-2.5-flash:generateContent?key=";
+const API_URL = "https://" + h + p + API_KEY;
+
+
 
     const SYSTEM_PROMPT = `Aap City Care Multispeciality Clinic ke polite AI Receptionist hain. Hinglish mein chhote jawab dein. Timings: Mon-Sat 9 AM - 8 PM, Sun 10 AM - 2 PM. Fees: ₹500. Doctors: Dr. Rajesh Sharma (Physician), Dr. Priya Verma (Gynecologist), Dr. Amit Patel (Child Specialist). Address: Shop 12, Main Market Road.`;
 
