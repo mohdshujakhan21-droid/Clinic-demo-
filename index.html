@@ -3,263 +3,113 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>City Care Medical Clinic - AI Receptionist</title>
+    <title>Amraj Infra Pvt Ltd - 24/7 AI Property Assistant</title>
     <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-        body {
-            background-color: #f0f4f8;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            padding: 10px;
-        }
-        .chat-container {
-            width: 100%;
-            max-width: 450px;
-            background: #ffffff;
-            border-radius: 20px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-            height: 90vh;
-            max-height: 750px;
-        }
-        .header {
-            background: linear-gradient(135deg, #0066cc, #004499);
-            color: white;
-            padding: 18px 15px;
-            text-align: center;
-        }
-        .header h2 {
-            font-size: 18px;
-            margin-bottom: 4px;
-        }
-        .header p {
-            font-size: 12px;
-            opacity: 0.9;
-            margin-bottom: 12px;
-        }
-        .action-buttons {
-            display: flex;
-            gap: 10px;
-            justify-content: center;
-            margin-bottom: 10px;
-        }
-        .btn-call, .btn-wa {
-            padding: 8px 14px;
-            border-radius: 20px;
-            text-decoration: none;
-            font-size: 12px;
-            font-weight: bold;
-            color: white;
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-        }
-        .btn-call {
-            background-color: #e63946;
-        }
-        .btn-wa {
-            background-color: #25D366;
-        }
-        .clinic-info-bar {
-            background: rgba(255, 255, 255, 0.15);
-            padding: 6px 10px;
-            border-radius: 10px;
-            font-size: 11px;
-        }
-        .chat-box {
-            flex: 1;
-            padding: 15px;
-            overflow-y: auto;
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-            background-color: #f8fafc;
-        }
-        .message {
-            max-width: 82%;
-            padding: 12px 15px;
-            border-radius: 16px;
-            font-size: 14px;
-            line-height: 1.4;
-            word-wrap: break-word;
-        }
-        .bot-message {
-            background-color: #e2e8f0;
-            color: #1e293b;
-            align-self: flex-start;
-            border-bottom-left-radius: 4px;
-        }
-        .user-message {
-            background-color: #0066cc;
-            color: white;
-            align-self: flex-end;
-            border-bottom-right-radius: 4px;
-        }
-        .quick-replies {
-            display: flex;
-            gap: 8px;
-            padding: 10px 15px;
-            overflow-x: auto;
-            background: #ffffff;
-            border-top: 1px solid #e2e8f0;
-        }
-        .quick-replies::-webkit-scrollbar {
-            display: none;
-        }
-        .chip {
-            background: #f1f5f9;
-            border: 1px solid #cbd5e1;
-            color: #0066cc;
-            padding: 6px 12px;
-            border-radius: 15px;
-            font-size: 12px;
-            white-space: nowrap;
-            cursor: pointer;
-            font-weight: 500;
-        }
-        .chip:hover {
-            background: #e0f2fe;
-        }
-        .input-area {
-            display: flex;
-            padding: 12px;
-            background: #ffffff;
-            border-top: 1px solid #e2e8f0;
-            gap: 8px;
-        }
-        .input-area input {
-            flex: 1;
-            padding: 12px 15px;
-            border: 1px solid #cbd5e1;
-            border-radius: 25px;
-            outline: none;
-            font-size: 14px;
-        }
-        .input-area button {
-            background: #0066cc;
-            color: white;
-            border: none;
-            padding: 0 20px;
-            border-radius: 25px;
-            font-weight: bold;
-            cursor: pointer;
-            font-size: 14px;
-        }
-        .input-area button:disabled {
-            background: #94a3b8;
-        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Arial, sans-serif; }
+        body { background-color: #f0f2f5; display: flex; justify-content: center; align-items: center; height: 100vh; height: 100dvh; }
+        .chat-container { width: 100%; max-width: 480px; height: 100%; max-height: 850px; background: #fff; display: flex; flex-direction: column; box-shadow: 0 8px 24px rgba(0,0,0,0.12); overflow: hidden; }
+        @media (min-width: 500px) { .chat-container { height: 92vh; border-radius: 16px; } }
+        .header { background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); color: #fff; padding: 16px; border-bottom: 3px solid #d97706; }
+        .header-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+        .brand-info h1 { font-size: 18px; font-weight: 700; color: #fbbf24; }
+        .brand-info p { font-size: 12px; color: #cbd5e1; margin-top: 2px; }
+        .status-badge { background: rgba(16,185,129,0.2); color: #34d399; font-size: 11px; padding: 4px 8px; border-radius: 12px; font-weight: 600; border: 1px solid rgba(52,211,153,0.3); }
+        .action-buttons { display: flex; gap: 8px; }
+        .btn { flex: 1; text-align: center; text-decoration: none; padding: 9px 10px; border-radius: 8px; font-size: 13px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 6px; }
+        .btn-call { background-color: #fff; color: #0f172a; }
+        .btn-whatsapp { background-color: #16a34a; color: #fff; }
+        .chat-box { flex: 1; padding: 16px; overflow-y: auto; background-color: #f8fafc; display: flex; flex-direction: column; gap: 12px; }
+        .message { max-width: 82%; padding: 11px 14px; border-radius: 14px; font-size: 14px; line-height: 1.45; word-wrap: break-word; white-space: pre-line; }
+        .bot-message { background-color: #fff; color: #1e293b; align-self: flex-start; border-bottom-left-radius: 4px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); border: 1px solid #e2e8f0; }
+        .user-message { background-color: #0f172a; color: #fff; align-self: flex-end; border-bottom-right-radius: 4px; }
+        .quick-replies { display: flex; gap: 6px; padding: 8px 14px; background: #fff; border-top: 1px solid #e2e8f0; overflow-x: auto; scrollbar-width: none; }
+        .quick-replies::-webkit-scrollbar { display: none; }
+        .chip { background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; padding: 6px 12px; border-radius: 16px; font-size: 12px; white-space: nowrap; cursor: pointer; }
+        .input-area { display: flex; padding: 12px; background: #fff; border-top: 1px solid #e2e8f0; gap: 8px; }
+        input[type="text"] { flex: 1; padding: 12px 14px; border: 1px solid #cbd5e1; border-radius: 24px; font-size: 14px; outline: none; }
+        button.send-btn { background: #d97706; color: #fff; border: none; padding: 0 20px; border-radius: 24px; font-weight: 600; font-size: 14px; cursor: pointer; }
+        button.send-btn:disabled { background: #94a3b8; }
+        .typing { font-size: 12px; color: #64748b; font-style: italic; padding: 4px 16px; display: none; }
     </style>
 </head>
 <body>
-
 <div class="chat-container">
     <div class="header">
-        <h2>🏥 City Care Medical Clinic</h2>
-        <p>24/7 AI Receptionist & Patient Support</p>
+        <div class="header-top">
+            <div class="brand-info">
+                <h1>AMRAJ INFRA PVT LTD</h1>
+                <p>⭐ 5.0 Rated Gurgaon Property Advisors</p>
+            </div>
+            <span class="status-badge">● 24/7 AI Online</span>
+        </div>
         <div class="action-buttons">
-            <a href="tel:+15550192834" class="btn-call">🚨 Urgent Call</a>
-            <a href="https://wa.me" target="_blank" class="btn-wa">💬 Book on WhatsApp</a>
-        </div>
-        <div class="clinic-info-bar">
-            🕒 Mon-Sat: 9 AM – 8 PM | Sun: 10 AM – 2 PM | Consultation: $50
+            <a href="tel:+919821969681" class="btn btn-call">📞 Call Advisor</a>
+            <a href="https://wa.me." target="_blank" class="btn btn-whatsapp">💬 Book Site Visit</a>
         </div>
     </div>
-
     <div class="chat-box" id="chatBox">
-        <div class="message bot-message">
-            Hello! 👋 Welcome to <b>City Care Medical Clinic</b>. How can I help you today? Feel free to ask about our doctors, clinic hours, consultation fees, or book an appointment!
-        </div>
-    </div>
+        <div class="message bot-message">Namaste! 🙏 Welcome to <b>Amraj Infra Pvt Ltd</b>, Gurgaon.
 
+Main aapka 24/7 AI Property Advisor hoon. Aap Golf Course Extension Road, Sector 62, Sector 65, ya Sohna Road par kaunsi property dekh rahe hain? (2BHK/3BHK Flats, Luxury Apartments, Builder Floors, ya Plots?)</div>
+    </div>
+    <div class="typing" id="typingIndicator">Advisor is typing...</div>
     <div class="quick-replies">
-        <div class="chip" onclick="sendQuick('What are your clinic hours?')">🕒 Clinic Hours</div>
-        <div class="chip" onclick="sendQuick('Which doctors are available?')">👨‍⚕️ Doctors</div>
-        <div class="chip" onclick="sendQuick('What is the consultation fee?')">💰 Consultation Fee</div>
-        <div class="chip" onclick="sendQuick('Where is the clinic located?')">📍 Location</div>
+        <div class="chip" onclick="sendQuick('3 BHK Flats in Gurgaon?')">🏢 3 BHK Flats</div>
+        <div class="chip" onclick="sendQuick('Luxury Apartments Golf Course Ext Road?')">✨ Luxury Apartments</div>
+        <div class="chip" onclick="sendQuick('Mujhe Builder Floor chahiye Sohna Road par')">🏠 Builder Floors</div>
+        <div class="chip" onclick="sendQuick('Free Site Visit book karni hai')">📅 Book Site Visit</div>
     </div>
-
     <div class="input-area">
-        <input type="text" id="userInput" placeholder="Type your question here..." onkeypress="handleKeyPress(event)">
-        <button id="sendBtn" onclick="sendMessage()">Send</button>
+        <input type="text" id="userInput" placeholder="Ask in English, Hindi, or Hinglish..." onkeypress="handleKeyPress(event)">
+        <button class="send-btn" id="sendBtn" onclick="sendMessage()">Send</button>
     </div>
 </div>
-
 <script>
     const k1 = "gsk_X7tchNfHWFWHKjYgaSwlWGdyb3FY";
     const k2 = "7bY2FkstFDp2edLeUAXDpQ90";
     const API_KEY = k1 + k2;
     const API_URL = ["https:/", "api." + "groq" + ".com", "openai", "v1", "chat", "completions"].join("/");
 
-    const CLINIC_PROMPT = `
-    You are a polite, professional, and helpful AI Receptionist for 'City Care Medical Clinic'. 
-    Always reply in clear, warm, and professional English. Keep your answers concise and easy to read.
-    
-    Clinic Details:
-    - Clinic Hours: Monday to Saturday, 9:00 AM – 8:00 PM. Sunday, 10:00 AM – 2:00 PM.
-    - Consultation Fee: $50 (General & Specialist). One follow-up visit within 7 days is complimentary. We also accept major insurance plans.
-    - Doctors: 
-      1. Dr. Michael Carter, MD (Family Medicine & Primary Care - Fever, Blood Pressure, Diabetes, General Checkups)
-      2. Dr. Sarah Jenkins, MD (OB/GYN - Women's Health & Prenatal Care)
-      3. Dr. David Chen, MD (Pediatrics - Child & Adolescent Care)
-    - Location: 1200 Main Street, Suite 200 (Near Downtown Medical Center). Free parking is available.
-    - Appointments: Encourage the patient to click the 'Book on WhatsApp' button above, or ask for their Full Name, Preferred Date/Time, and Phone Number to schedule an appointment.
-    - Safety Rule: Never prescribe medications or give a medical diagnosis; always advise consulting with our doctors.
-    `;
+    const SYSTEM_PROMPT = "You are the official 24/7 AI Property Assistant for Amraj Infra Pvt Ltd (5.0 Star Rated Real Estate Consultant in Gurgaon, trusted since 2008, website: amrajinfra.com). " +
+    "STRICT LANGUAGE RULE: Detect the user's language (English, Hindi Devanagari, or Hinglish) and reply in the EXACT SAME language and tone. Keep answers concise, polite, and easy to read on mobile. " +
+    "OFFICE DETAILS: Urban Square, C-112, First Floor, Tower C, Sector 62, Golf Course Extension Road, Gurugram, Haryana 122098. Timings: Daily 10:00 AM - 7:00 PM. Phone & WhatsApp: +91 98219 69681 / 098914 80712. " +
+    "SERVICES: Pre-verified RERA approved flats, Zero-hassle Free Site Visits, Dedicated Relationship Manager, Exclusive discounts/cashback, Commercial & Residential properties, Plots. " +
+    "KEY PROJECTS: 1. Builder Floors: Meffier Floors Sohna (2 & 3 BHK, from Rs 1.35 Cr), Anant Raj Estate Floors Golf Course Ext Road (3 & 4 BHK, Price on request). 2. Apartments: Smartworld The Edition Sector 66 (3.5 & 4.5 BHK, from Rs 2 Cr), DLF Park Place Sector 54 (from Rs 3.2 Cr), DLF Belaire Sector 54 (4 BHK, from Rs 3.75 Cr), Signature Global Cloverdale Sector 71 SPR (3, 3.5, 4.5 BHK, from Rs 3.88 Cr), Hero Homes The Palatial Sector 104 (from Rs 4.68 Cr), Tulip Crimson Sector 70 (from Rs 5.5 Cr), Whiteland Westin Residences Sector 103 (3 & 4 BHK, from Rs 5.5 Cr), Parsvnath Exotica Sector 53 (Rs 2.59 Cr - 8.41 Cr). 3. Ultra-Luxury: Trump Tower Sector 65 Golf Course Ext Road (3 & 4 BHK, from Rs 9 Cr), DLF Privana North Sector 76-77 (4 BHK + Servant, from Rs 9.5 Cr), DLF The Magnolias Sector 42 (from Rs 40 Cr), DLF The Camellias Sector 42 (from Rs 50 Cr). " +
+    "CONVERSION GOAL: Always guide the user toward booking a Free Site Visit. Ask for their Name, Contact Number, and Budget/Location, OR tell them to click the green 'Book Site Visit' WhatsApp button at the top.";
 
-    let chatHistory = [
-        { role: "system", content: CLINIC_PROMPT }
-    ];
+    let chatHistory = [{ role: "system", content: SYSTEM_PROMPT }];
+    const chatBox = document.getElementById("chatBox");
+    const userInput = document.getElementById("userInput");
+    const sendBtn = document.getElementById("sendBtn");
+    const typingIndicator = document.getElementById("typingIndicator");
 
     function appendMessage(text, isUser) {
-        const chatBox = document.getElementById("chatBox");
         const msgDiv = document.createElement("div");
         msgDiv.className = "message " + (isUser ? "user-message" : "bot-message");
-        msgDiv.innerHTML = text.replace(/\n/g, "<br>");
+        msgDiv.textContent = text;
         chatBox.appendChild(msgDiv);
         chatBox.scrollTop = chatBox.scrollHeight;
     }
 
     function sendQuick(text) {
-        document.getElementById("userInput").value = text;
+        userInput.value = text;
         sendMessage();
     }
 
     function handleKeyPress(event) {
-        if (event.key === "Enter") {
-            sendMessage();
-        }
+        if (event.key === "Enter") sendMessage();
     }
 
     async function sendMessage() {
-        const inputField = document.getElementById("userInput");
-        const sendBtn = document.getElementById("sendBtn");
-        const userText = inputField.value.trim();
+        const text = userInput.value.trim();
+        if (!text) return;
 
-        if (!userText) return;
-
-        appendMessage(userText, true);
-        inputField.value = "";
-        inputField.disabled = true;
+        appendMessage(text, true);
+        userInput.value = "";
+        userInput.disabled = true;
         sendBtn.disabled = true;
-
-        const chatBox = document.getElementById("chatBox");
-        const typingDiv = document.createElement("div");
-        typingDiv.className = "message bot-message";
-        typingDiv.id = "typingIndicator";
-        typingDiv.innerText = "Typing...";
-        chatBox.appendChild(typingDiv);
-        chatBox.scrollTop = chatBox.scrollHeight;
-
-        chatHistory.push({ role: "user", content: userText });
+        typingIndicator.style.display = "block";
+        chatHistory.push({ role: "user", content: text });
 
         try {
             const response = await fetch(API_URL, {
@@ -272,33 +122,26 @@
                     model: "openai/gpt-oss-20b",
                     messages: chatHistory,
                     temperature: 0.6,
-                    max_tokens: 300
+                    max_tokens: 450
                 })
             });
 
+            if (!response.ok) throw new Error("API Error: " + response.status);
             const data = await response.json();
-            const typingEl = document.getElementById("typingIndicator");
-            if (typingEl) typingEl.remove();
+            const reply = data.choices[0].message.content.trim();
 
-            if (data.error) {
-                appendMessage("Error: " + data.error.message, false);
-            } else {
-                const botReply = data.choices[0].message.content;
-                appendMessage(botReply, false);
-                chatHistory.push({ role: "assistant", content: botReply });
-            }
-                } catch (error) {
-            const typingEl = document.getElementById("typingIndicator");
-            if (typingEl) typingEl.remove();
-            appendMessage("Network error! Please check your internet connection.", false);
+            chatHistory.push({ role: "assistant", content: reply });
+            appendMessage(reply, false);
+        } catch (error) {
+            console.error(error);
+            appendMessage("Maaf kijiye, abhi network mein thoda issue hai. Aap turant baat karne ke liye upar diye gaye 'Call Advisor' ya 'Book Site Visit' button par click kar sakte hain (+91 98219 69681).", false);
+        } finally {
+            userInput.disabled = false;
+            sendBtn.disabled = false;
+            typingIndicator.style.display = "none";
+            userInput.focus();
         }
-
-        inputField.disabled = false;
-        sendBtn.disabled = false;
-        inputField.focus();
     }
 </script>
-
 </body>
 </html>
-
